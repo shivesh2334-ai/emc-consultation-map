@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMC Digitals — AI Healthcare Consulting Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --paper: #f5f2ec;
+    --accent: #1a4f7a;
+    --accent2: #c0392b;
+    --accent3: #16a085;
+    --accent4: #7d3c98;
+    --accent5: #d35400;
+    --accent6: #1a5276;
+    --muted: #6b7a8d;
+    --border: #d0ccc3;
+    --card: #fefcf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 48px 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 4px solid var(--accent2);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .brand-name span { color: #5dade2; }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8fa3b1;
+    font-weight: 500;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-tag {
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8fa3b1;
+    margin-bottom: 4px;
+  }
+
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--paper);
+    opacity: 0.9;
+  }
+
+  /* INTRO */
+  .intro {
+    padding: 36px 48px 0;
+    max-width: 780px;
+  }
+
+  .intro p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    padding: 40px 48px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label-text {
+    font-size: 0.65rem;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .section-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin: 20px 48px 0;
+    border: 1px solid var(--border);
+  }
+
+  .card {
+    background: var(--card);
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-accent, var(--accent));
+  }
+
+  .card:hover {
+    background: #fff;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--card-accent, var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .card-title small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 3px;
+  }
+
+  .card-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .card-items li {
+    font-size: 0.82rem;
+    color: #3d4a57;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .card-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--card-accent, var(--accent));
+    font-size: 0.7rem;
+    top: 2px;
+  }
+
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid;
+    width: fit-content;
+    margin-top: 4px;
+  }
+
+  .badge-opportunity { color: #16a085; border-color: #16a085; background: #eafaf1; }
+  .badge-existing   { color: #1a4f7a; border-color: #1a4f7a; background: #eaf0fb; }
+  .badge-emerging   { color: #d35400; border-color: #d35400; background: #fef5ec; }
+  .badge-regulatory { color: #7d3c98; border-color: #7d3c98; background: #f5eef8; }
+  .badge-revenue    { color: #c0392b; border-color: #c0392b; background: #fdedec; }
+
+  /* PILLAR COLORS */
+  .pillar-1 { --card-accent: #1a4f7a; }
+  .pillar-2 { --card-accent: #c0392b; }
+  .pillar-3 { --card-accent: #16a085; }
+  .pillar-4 { --card-accent: #7d3c98; }
+  .pillar-5 { --card-accent: #d35400; }
+  .pillar-6 { --card-accent: #1a5276; }
+  .pillar-7 { --card-accent: #117a65; }
+  .pillar-8 { --card-accent: #922b21; }
+  .pillar-9 { --card-accent: #6c3483; }
+  .pillar-10{ --card-accent: #1f618d; }
+
+  /* BIZ DEV SECTION */
+  .bizdev {
+    margin: 0 48px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .bizdev-title {
+    grid-column: 1 / -1;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #2c3e50;
+  }
+
+  .bizdev-title span { color: #5dade2; }
+
+  .biz-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .biz-block-title {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #5dade2;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .biz-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .biz-block ul li {
+    font-size: 0.82rem;
+    color: #bdc3c7;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .biz-block ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: #5dade2;
+    font-size: 0.45rem;
+    top: 5px;
+  }
+
+  /* REVENUE TABLE */
+  .rev-section {
+    margin: 0 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 32px 40px;
+  }
+
+  .rev-title {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .rev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .rev-item {
+    border-left: 2px solid var(--accent);
+    padding: 10px 14px;
+    background: var(--paper);
+  }
+
+  .rev-model {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .rev-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  footer {
+    margin: 40px 48px 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    header, .intro, .section-label, .grid, .bizdev, .rev-section, .rev-section + *, footer {
+      padding-left: 20px;
+      padding-right: 20px;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    header { flex-direction: column; align-items: flex-start; }
+    .brand-name { font-size: 2rem; }
+    .header-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-name">EMC <span>Digitals</span></div>
+    <div class="brand-sub">AI Healthcare Consulting — Service Architecture</div>
+  </div>
+  <div class="header-right">
+    <div class="header-tag">Founder & CTO</div>
+    <div class="header-title">Dr. Shivesh Kumar · MD · Cardiologist</div>
+  </div>
+</header>
+
+<div class="intro">
+  <p>Structured service lines across administrative AI, clinical AI, regulatory compliance, training, and infrastructure — mapped for Indian healthcare market positioning with international expansion potential.</p>
+</div>
+
+<!-- ─── PILLAR A: ADMINISTRATIVE AI ─── -->
+<div class="section-label">
+  <div class="section-label-text">Pillar A — Administrative AI</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card pillar-1">
+    <div class="card-header">
+      <div class="card-icon">🏥</div>
+      <div class="card-title"><small>Existing</small>Clinical Admin Automation</div>
+    </div>
+    <ul class="card-items">
+      <li>Prescription management SaaS (EasyMyCare Clinic)</li>
+      <li>AI-generated discharge summaries & referral letters</li>
+      <li>CGHS / insurance billing code automation</li>
+      <li>OPD workflow orchestration & queue management</li>
+      <li>Medical certificate & medico-legal document generation</li>
+    </ul>
+    <div class="card-badge badge-existing">● Existing Core</div>
+  </div>
+
+  <div class="card pillar-1">
+    <div class="card-header">
+      <div class="card-icon">🤖</div>
+      <div class="card-title"><small>New</small>Hospital Chatbot Ecosystem</div>
+    </div>
+    <ul class="card-items">
+      <li>Patient-facing appointment & triage bots (WhatsApp / web)</li>
+      <li>Internal staff HR & policy query bots</li>
+      <li>Pharmacy stock & formulary lookup bots</li>
+      <li>Discharge instruction & post-care follow-up bots</li>
+      <li>ABDM PHR onboarding assistant bots</li>
+    </ul>
+    <div class="card-badge badge-opportunity">★ High Opportunity</div>
+  </div>
+
+  <div class="card pillar-1">
+    <div class="card-header">
+      <div class="card-icon">💰</div>
+      <div class="card-title"><small>New</small>Revenue Cycle & Billing Intelligence</div>
+    </div>
+    <ul class="card-items">
+      <li>AI claim pre-authorization drafting</li>
+      <li>Denial prediction & appeal letter generation</li>
+      <li>NABH / JCI documentation readiness checks</li>
+      <li>HospiBudget AI — department cost planning tool</li>
+      <li>Audit trail generation for CGHS empanelment</li>
+    </ul>
+    <div class="card-badge badge-opportunity">★ High Opportunity</div>
+  </div>
+
+  <div class="card pillar-1">
+    <div class="card-header">
+      <div class="card-icon">📋</div>
+      <div class="card-title"><small>New</small>Regulatory & Compliance AI</div>
+    </div>
+    <ul class="card-items">
+      <li>ABDM / FHIR R4 integration consulting & implementation</li>
+      <li>DPDPA-compliant data handling architecture review</li>
+      <li>NMC Telemedicine Guidelines 2020 compliance audits</li>
+      <li>AI-assisted NABH quality documentation</li>
+      <li>Clinical data de-identification pipelines</li>
+    </ul>
+    <div class="card-badge badge-regulatory">⚖ Regulatory Niche</div>
+  </div>
+
+</div>
+
+<!-- ─── PILLAR B: CLINICAL AI ─── -->
+<div class="section-label">
+  <div class="section-label-line"></div>
+  <div class="section-label-text">Pillar B — Clinical AI</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card pillar-2">
+    <div class="card-header">
+      <div class="card-icon">❤️</div>
+      <div class="card-title"><small>Existing</small>Cardiology AI Suite</div>
+    </div>
+    <ul class="card-items">
+      <li>ECG AI — 12-lead diagnostic & rhythm classification</li>
+      <li>CardioRisk Pre-Op — perioperative risk scoring (ACC/AHA 2024)</li>
+      <li>Warfarin/VKA dosing advisor (Oxford Protocol)</li>
+      <li>Volume overload clinical decision support</li>
+      <li>Safe2Peak — altitude cardiac risk stratification</li>
+    </ul>
+    <div class="card-badge badge-existing">● Existing Core</div>
+  </div>
+
+  <div class="card pillar-2">
+    <div class="card-header">
+      <div class="card-icon">🧠</div>
+      <div class="card-title"><small>New</small>Specialty Clinical DSS Expansion</div>
+    </div>
+    <ul class="card-items">
+      <li>Nephrology — CKD staging, dialysis adequacy tools</li>
+      <li>Endocrinology — insulin titration & DM management bots</li>
+      <li>Oncology — chemotherapy protocol reference tool</li>
+      <li>Sepsis early warning & antibiotic stewardship AI</li>
+      <li>Geriatric frailty & polypharmacy review assistant</li>
+    </ul>
+    <div class="card-badge badge-emerging">▲ Emerging Market</div>
+  </div>
+
+  <div class="card pillar-2">
+    <div class="card-header">
+      <div class="card-icon">🔬</div>
+      <div class="card-title"><small>New</small>Diagnostic AI Integration</div>
+    </div>
+    <ul class="card-items">
+      <li>Lab report AI analysis — LabIQ platform evolution</li>
+      <li>Radiology report summarisation & red flag flagging</li>
+      <li>Pathology slide AI assist (third-party API wrapping)</li>
+      <li>Point-of-care ultrasound (POCUS) AI guidance tools</li>
+      <li>Retinal / fundus AI screening for diabetic retinopathy</li>
+    </ul>
+    <div class="card-badge badge-opportunity">★ High Opportunity</div>
+  </div>
+
+  <div class="card pillar-2">
+    <div class="card-header">
+      <div class="card-icon">🏨</div>
+      <div class="card-title"><small>New</small>ICU & Critical Care AI</div>
+    </div>
+    <ul class="card-items">
+      <li>AI Associate Consultant — ICU family briefing agent</li>
+      <li>Daily ICU note generation & handover summaries</li>
+      <li>Ventilator weaning protocol decision support</li>
+      <li>NEWS2 / SOFA score tracking with alert automation</li>
+      <li>ICU resource allocation & bed management AI</li>
+    </ul>
+    <div class="card-badge badge-emerging">▲ Emerging Market</div>
+  </div>
+
+</div>
+
+<!-- ─── PILLAR C: AI TRAINING & FINE-TUNING ─── -->
+<div class="section-label">
+  <div class="section-label-line"></div>
+  <div class="section-label-text">Pillar C — Model Training, Fine-tuning & Data</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card pillar-3">
+    <div class="card-header">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title"><small>New</small>Healthcare Model Fine-tuning</div>
+    </div>
+    <ul class="card-items">
+      <li>LLM fine-tuning on Indian clinical case datasets</li>
+      <li>ECG / waveform model training (MIT-BIH, PTB-XL)</li>
+      <li>Specialty-specific RAG pipeline construction</li>
+      <li>Multilingual clinical NLP (Hindi, regional languages)</li>
+      <li>Small model distillation for low-resource hospital settings</li>
+    </ul>
+    <div class="card-badge badge-opportunity">★ High Opportunity</div>
+  </div>
+
+  <div class="card pillar-3">
+    <div class="card-header">
+      <div class="card-icon">🗄️</div>
+      <div class="card-title"><small>New</small>Clinical Data Services</div>
+    </div>
+    <ul class="card-items">
+      <li>De-identified clinical dataset curation for AI training</li>
+      <li>FHIR-structured data transformation from legacy EMRs</li>
+      <li>Annotation & labelling project management</li>
+      <li>Synthetic patient data generation for safe testing</li>
+      <li>Research data pipeline for academic collaboration</li>
+    </ul>
+    <div class="card-badge badge-emerging">▲ Emerging Market</div>
+  </div>
+
+</div>
+
+<!-- ─── PILLAR D: EDUCATION & RESEARCH ─── -->
+<div class="section-label">
+  <div class="section-label-line"></div>
+  <div class="section-label-text">Pillar D — Medical Education, Research & Publishing</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card pillar-4">
+    <div class="card-header">
+      <div class="card-icon">📚</div>
+      <div class="card-title"><small>New</small>AI-Powered Medical Education</div>
+    </div>
+    <ul class="card-items">
+      <li>MRCP / USMLE / FMGE AI study tools & question banks</li>
+      <li>Adaptive learning platforms for postgraduate residents</li>
+      <li>Clinical case simulation bots for skill training</li>
+      <li>AI grand round & CME content generators</li>
+      <li>Structured OSCE preparation AI coaches</li>
+    </ul>
+    <div class="card-badge badge-opportunity">★ High Opportunity</div>
+  </div>
+
+  <div class="card pillar-4">
+    <div class="card-header">
+      <div class="card-icon">🔭</div>
+      <div class="card-title"><small>New</small>Clinical Research AI</div>
+    </div>
+    <ul class="card-items">
+      <li>Systematic review & meta-analysis literature mining</li>
+      <li>Protocol writing & IRB submission AI assist</li>
+      <li>Real-world evidence (RWE) analysis from EMR exports</li>
+      <li>Statistical analysis plan drafting & result narration</li>
+      <li>Research grant proposal writing AI</li>
+    </ul>
+    <div class="card-badge badge-emerging">▲ Emerging Market</div>
+  </div>
+
+</div>
+
+<!-- ─── PILLAR E: PLATFORM & INFRA ─── -->
+<div class="section-label">
+  <div class="section-label-line"></div>
+  <div class="section-label-text">Pillar E — Platform, Infrastructure & Interoperability</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card pillar-5">
+    <div class="card-header">
+      <div class="card-icon">🌐</div>
+      <div class="card-title"><small>New</small>ABDM / NHA Integration Services</div>
+    </div>
+    <ul class="card-items">
+      <li>ABHA ID integration into existing hospital software</li>
+      <li>Health Locker & PHR app development consulting</li>
+      <li>HFR (Health Facility Registry) onboarding automation</li>
+      <li>HDIP (Health Data & Interoperability Policy) readiness</li>
+      <li>Ayushman Bharat claims AI processing</li>
+    </ul>
+    <div class="card-badge badge-regulatory">⚖ Regulatory Niche</div>
+  </div>
+
+  <div class="card pillar-5">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-title"><small>New</small>EMR / HIS Integration Consulting</div>
+    </div>
+    <ul class="card-items">
+      <li>API layer design between AI tools and existing HIS/EMR</li>
+      <li>HL7 FHIR R4 middleware development</li>
+      <li>Legacy system modernisation roadmaps</li>
+      <li>AWS ap-south-1 / Vercel Mumbai deployment architecture</li>
+      <li>Offline-first AI for low-connectivity rural hospitals</li>
+    </ul>
+    <div class="card-badge badge-emerging">▲ Emerging Market</div>
+  </div>
+
+  <div class="card pillar-5">
+    <div class="card-header">
+      <div class="card-icon">📱</div>
+      <div class="card-title"><small>New</small>Telemedicine & Remote Care AI</div>
+    </div>
+    <ul class="card-items">
+      <li>SwasthyaSetu / TeleMed Pro — product refinement</li>
+      <li>AI-generated post-consultation summaries</li>
+      <li>Remote patient monitoring (RPM) alert AI</li>
+      <li>WhatsApp-first care coordination for rural patients</li>
+      <li>Telecardiology & telestroke triage tools</li>
+    </ul>
+    <div class="card-badge badge-existing">● Existing Core</div>
+  </div>
+
+</div>
+
+<!-- ─── BUSINESS DEVELOPMENT ─── -->
+<div class="section-label">
+  <div class="section-label-line"></div>
+  <div class="section-label-text">Business Development Strategy</div>
+  <div class="section-label-line"></div>
+</div>
+
+<div class="bizdev">
+  <div class="bizdev-title">Go-to-Market & Growth <span>Vectors</span></div>
+
+  <div class="biz-block">
+    <div class="biz-block-title">Target Client Segments</div>
+    <ul>
+      <li>Private hospital chains (100–500 bed) — admin AI & CDS</li>
+      <li>Diagnostic chains (SRL, Dr. Lal, Metropolis) — lab AI integration</li>
+      <li>Pharma companies — patient education & RWE tools</li>
+      <li>Health insurance (TPA / IRDAI-regulated) — claim AI</li>
+      <li>Medical colleges & NMC-affiliated institutions — education AI</li>
+      <li>Government / NHA / ABDM ecosystem partners</li>
+      <li>Middle East & SE Asia — Indian diaspora health systems</li>
+    </ul>
+  </div>
+
+  <div class="biz-block">
+    <div class="biz-block-title">Positioning & Differentiation</div>
+    <ul>
+      <li>Clinician-led CTO credibility — "Built by doctors, for doctors"</li>
+      <li>India-first regulatory expertise (ABDM, DPDPA, NMC)</li>
+      <li>Rapid prototyping → production pipeline (25+ apps deployed)</li>
+      <li>Cardiology AI depth as anchor specialty product</li>
+      <li>Founder visibility — keynotes, CME, LinkedIn thought leadership</li>
+      <li>Academic partnerships for validation & peer-reviewed evidence</li>
+    </ul>
+  </div>
+
+  <div class="biz-block">
+    <div class="biz-block-title">Partnership & Channel Strategy</div>
+    <ul>
+      <li>Anthropic / AWS / Vercel partner program enrolment</li>
+      <li>System integrator tie-ups (HCL, Wipro Health, Mphasis)</li>
+      <li>IIM / IIT incubator or MedTech accelerator tie-ups</li>
+      <li>FICCI Health, CII Health, NATHEALTH memberships</li>
+      <li>Co-develop with hospital KOLs for clinical validation</li>
+      <li>White-label AI products to existing EMR vendors</li>
+    </ul>
+  </div>
+
+  <div class="biz-block">
+    <div class="biz-block-title">International Expansion</div>
+    <ul>
+      <li>GCC / Middle East — large Indian clinical workforce</li>
+      <li>UK NHS — MRCP-linked networks, HL7 FHIR alignment</li>
+      <li>Sub-Saharan Africa — low-resource AI tooling demand</li>
+      <li>ASEAN markets — India-comparable regulatory environments</li>
+      <li>Research collaborations with UK / US academic hospitals</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ─── REVENUE MODELS ─── -->
+<div class="rev-section">
+  <div class="rev-title">Revenue Model Mix</div>
+  <div class="rev-grid">
+    <div class="rev-item" style="border-color:#1a4f7a">
+      <div class="rev-model" style="color:#1a4f7a">SaaS Subscription</div>
+      <div class="rev-desc">Monthly/annual per-seat or per-facility licensing for platform products (EasyMyCare, HospiBudget)</div>
+    </div>
+    <div class="rev-item" style="border-color:#c0392b">
+      <div class="rev-model" style="color:#c0392b">Project Consulting</div>
+      <div class="rev-desc">Fixed-scope engagements for custom AI builds, ABDM integration, EMR AI layering</div>
+    </div>
+    <div class="rev-item" style="border-color:#16a085">
+      <div class="rev-model" style="color:#16a085">Retainer / vCTO</div>
+      <div class="rev-desc">Monthly retainer as Virtual CTO / AI Advisor to hospitals, health startups, pharma</div>
+    </div>
+    <div class="rev-item" style="border-color:#7d3c98">
+      <div class="rev-model" style="color:#7d3c98">Training & CME</div>
+      <div class="rev-desc">Paid workshops, webinars, AI-in-medicine courses for doctors and hospital staff</div>
+    </div>
+    <div class="rev-item" style="border-color:#d35400">
+      <div class="rev-model" style="color:#d35400">API / Usage-based</div>
+      <div class="rev-desc">Pay-per-call for diagnostic AI endpoints (ECG analysis, lab AI) embedded in third-party apps</div>
+    </div>
+    <div class="rev-item" style="border-color:#117a65">
+      <div class="rev-model" style="color:#117a65">White-labelling</div>
+      <div class="rev-desc">Revenue share for white-labelled EMC Digitals AI modules sold through system integrators</div>
+    </div>
+    <div class="rev-item" style="border-color:#922b21">
+      <div class="rev-model" style="color:#922b21">Research Grants</div>
+      <div class="rev-desc">DST, DBT, ICMR, Wellcome-DBT grants for clinical AI model development & validation</div>
+    </div>
+    <div class="rev-item" style="border-color:#6c3483">
+      <div class="rev-model" style="color:#6c3483">Data Partnerships</div>
+      <div class="rev-desc">Monetise de-identified clinical datasets curated for pharma / academia AI training</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>EMC Digitals · emcdigicare.com · Dwarka, New Delhi</span>
+  <span>April 2026 · Confidential Internal Strategy Document</span>
+</footer>
+
+</body>
+</html>
